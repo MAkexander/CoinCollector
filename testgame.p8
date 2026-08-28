@@ -71,7 +71,7 @@ function _draw()
 
 	coin:draw()
 
-	heart:draw()
+	ui_hearts:draw()
 	
 	bucket:draw()
 
