@@ -15,6 +15,8 @@ __lua__
 #include entities/coin.lua
 #include entities/heart.lua
 
+#include ui/ui_hearts.lua
+
 function _init()
 	score = 0
 	game_over = false
