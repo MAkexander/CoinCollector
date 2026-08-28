@@ -2,8 +2,8 @@
 -- by m_akexander
 
 heart = {
-    tile_pos_x = 16,
-    tile_pos_y = 15,
+    tile_pos_x = 0,
+    tile_pos_y = 0,
     alive = true,
     sprite = sprites.ui_heart_alive,
 
@@ -14,9 +14,11 @@ heart = {
 
     draw = function(self)
         if self.alive then
-            local pos_x = tile_to_pos_x(self.tile_pos_x)
-            local pos_y = tile_to_pos_y(self.tile_pos_y)
-            spr(self.sprite, pos_x, pos_y)
+            spr(
+                self.sprite,
+                tile_to_pos_x(self.tile_pos_x),
+                tile_to_pos_y(self.tile_pos_y)
+            )
         end
     end,
 
