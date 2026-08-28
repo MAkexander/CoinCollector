@@ -1,7 +1,7 @@
--- input text label
+-- inputs text label
 -- by m_akexander
 
-input = {
+inputs = {
     left = 0,
     right = 1,
     up = 2,

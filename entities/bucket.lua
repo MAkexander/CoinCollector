@@ -6,11 +6,11 @@ bucket = {
     pos_y = 116,
 
     update = function(self)
-        if btn(input.right) and self.pos_x < 120 then
+        if btn(inputs.right) and self.pos_x < 120 then
 		    self.pos_x += 1
 	    end
 
-        if btn(input.left) and self.pos_x > 0 then
+        if btn(inputs.left) and self.pos_x > 0 then
 		    self.pos_x -= 1
 	    end
     end,

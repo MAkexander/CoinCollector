@@ -5,7 +5,7 @@ __lua__
 -- by m_akexander
 -- based on: https://www.youtube.com/watch?v=Yu-FUnu0pXk
 
-#include text_label/input.lua
+#include text_label/inputs.lua
 #include text_label/sprites.lua
 #include text_label/sounds.lua
 
