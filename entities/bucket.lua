@@ -15,6 +15,10 @@ bucket = {
 	    end
     end,
 
+    draw = function(self)
+        spr(sprites.bucket, self.pos_x, self.pos_y)
+    end
+
     collides_with = function(self, pos_x, pos_y)
         return abs(pos_x - self.pos_x) < 4 and abs(pos_y - self.pos_y) < 4
     end
