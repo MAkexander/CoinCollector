@@ -10,6 +10,7 @@ __lua__
 #include text_label/sounds.lua
 
 #include util/tile_to_pos.lua
+#include util/string_repeat.lua
 
 #include entities/bucket.lua
 #include entities/coin.lua
@@ -21,20 +22,25 @@ function _init()
 	score = 0
 	game_over = false
 
-	-- -- debug
-	coin:debug("init")
-	ui_hearts:debug("before init")
-	stop()
-
-	ui_hearts:init()
+	-- debug
+	-- log_num = 0
+	-- coin:debug("init")
+	-- -- ui_hearts needs self.hearts to be initialized
+	-- ui_hearts:init()
+	-- stop()
+	-- ui_hearts:debug("init")
+	-- stop()
+	-- /debug
 
 	coin:reset()
 end
 
 function _update()
-	-- -- debug
-	coin:debug("update")
-	ui_hearts:debug("update")
+	-- debug
+	-- coin:debug("update("..log_num..")")
+	-- ui_hearts:debug("update("..log_num..")")
+	-- log_num += 1
+	-- /debug
 
 	if game_over then return end
 
