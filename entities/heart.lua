@@ -28,8 +28,8 @@ heart = {
         end
     end,
 
-    debug = function(self, notes)
-        local debug_info = "---\nHeart Data "
+    debug = function(self, indentation_level, notes)
+        local debug_info = "--- Heart Data "
         if notes then
             debug_info ..= "(".. notes ..")"
         end 
@@ -42,18 +42,19 @@ heart = {
             alive = "false"
         end
         
-        debug_info ..= "\t- tile_pos_x: ".. self.tile_pos_x .."\n"
-        debug_info ..= "\t- pos_x: ".. tile_to_pos_x(self.tile_pos_x) .."\n"
-        debug_info ..= "\t- tile_pos_y: ".. self.tile_pos_y .."\n"
-        debug_info ..= "\t- pos_y: ".. tile_to_pos_y(self.tile_pos_y) .."\n"
-        debug_info ..= "\t- alive: ".. alive .."\n"
-        debug_info ..= "\t- sprite: ".. self.sprite .."\n"
-        debug_info ..= "---"
+        debug_info ..= string_repeat("\t", indentation_level).."\t- tile_pos_x: ".. self.tile_pos_x .."\n"
+        debug_info ..= string_repeat("\t", indentation_level).."\t- pos_x: ".. tile_to_pos_x(self.tile_pos_x) .."\n"
+        debug_info ..= string_repeat("\t", indentation_level).."\t- tile_pos_y: ".. self.tile_pos_y .."\n"
+        debug_info ..= string_repeat("\t", indentation_level).."\t- pos_y: ".. tile_to_pos_y(self.tile_pos_y) .."\n"
+        debug_info ..= string_repeat("\t", indentation_level).."\t- alive: ".. alive .."\n"
+        debug_info ..= string_repeat("\t", indentation_level).."\t- sprite: ".. self.sprite .."\n"
+        debug_info ..= string_repeat("\t", indentation_level).."---\n"
 
-        printh(
-            debug_info,
-            "logs/heart",
-            true
-        )
+        -- printh(
+        --     debug_info,
+        --     "logs/heart",
+        --     true
+        -- )
+        return debug_info
     end
 }
