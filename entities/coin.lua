@@ -8,17 +8,23 @@ coin = {
     frame = 0, -- for animations
     inverted = false,
 
+    new = function(self, attributes_table)
+        local child = attributes_table or {}
+        setmetatable(child, {__index=self})
+        return child
+    end,
+
     update = function(self, pre_reset_behavior)
         self.pos_y += 1
-        self:animate()
 
-        if coin.pos_y > 128 then
+        if self.pos_y > 128 then
             pre_reset_behavior()
-            coin:reset()
+            self:reset()
         end
     end,
 
     draw = function (self)
+        self:animate()
         spr(
             self.sprite + self.frame,
             self.pos_x,
@@ -42,7 +48,7 @@ coin = {
     end,
 
     collected = function(self)
-        coin:reset()
+        self:reset()
         sfx(sounds.coin_collected)
     end,
 
