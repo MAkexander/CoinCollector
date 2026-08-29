@@ -57,17 +57,6 @@ function _update()
 	end
 end
 
-function coin_missed()
-	if ui_hearts.living_hearts > 0 then
-		ui_hearts:take_damage()
-	end
-
-	if ui_hearts.living_hearts < 1 then 
-		game_over = true
-		return
-	end
-end
-
 function _draw()
 	cls()
 
@@ -84,7 +73,17 @@ function _draw()
 	ui_hearts:draw()
 	ui_coin:draw()
 	ui_score:draw()
+end
 
+function coin_missed()
+	if ui_hearts.living_hearts > 0 then
+		ui_hearts:take_damage()
+	end
+
+	if ui_hearts.living_hearts < 1 then 
+		game_over = true
+		return
+	end
 end
 
 __gfx__
