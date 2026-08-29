@@ -3,7 +3,7 @@
 
 bucket = {
     pos_x = 63,
-    pos_y = 116,
+    pos_y = 96,
 
     update = function(self)
         if btn(inputs.right) and self.pos_x < 120 then
