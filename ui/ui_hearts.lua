@@ -6,16 +6,16 @@ ui_hearts = {
     tile_pos_y = 1,
     hearts = {
         heart{
-            self.tile_pos_x,
-            self.tile_pos_y
+            tile_pos_x,
+            tile_pos_y
         },
         heart{
-            self.tile_pos_x + 1,
-            self.tile_pos_y
+            tile_pos_x + 1,
+            tile_pos_y
         },
         heart{
-            self.tile_pos_x + 2,
-            self.tile_pos_y
+            tile_pos_x + 2,
+            tile_pos_y
         }
     },
     living_hearts = 3,
