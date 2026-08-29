@@ -23,11 +23,12 @@ function _init()
 	game_over = false
 
 	ui_hearts:init()
-	coin:reset()
+	falling_coin = coin
+	falling_coin:reset()
 
 	-- debug
 	-- log_num = 0
-	-- coin:debug("init")
+	-- falling_coin:debug("init")
 	-- ui_hearts:debug("init")
 	-- stop()
 	-- /debug
@@ -35,7 +36,7 @@ end
 
 function _update()
 	-- debug
-	-- coin:debug("update("..log_num..")")
+	-- falling_coin:debug("update("..log_num..")")
 	-- ui_hearts:debug("update("..log_num..")")
 	-- log_num += 1
 	-- /debug
@@ -45,11 +46,11 @@ function _update()
 	bucket:update()
 
 	-- pre_reset_behavior = coin_missed
-	coin:update(coin_missed)
+	falling_coin:update(coin_missed)
 
 	-- check for intersection
-	if bucket:collides_with(coin.pos_x, coin.pos_y) then
-		coin:collected()
+	if bucket:collides_with(falling_coin.pos_x, falling_coin.pos_y) then
+		falling_coin:collected()
 		score += 1
 	end
 end
@@ -75,10 +76,8 @@ function _draw()
 
 	map(1)
 
-	coin:draw()
-
+	falling_coin:draw()
 	ui_hearts:draw()
-	
 	bucket:draw()
 
 	-- draw score
