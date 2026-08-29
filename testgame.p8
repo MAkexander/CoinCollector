@@ -62,6 +62,7 @@ function _draw()
 
 	if game_over then
 		print("game over!", 8, 24)
+		print("score: "..ui_score.score, 8, 32)
 		return
 	end
 
