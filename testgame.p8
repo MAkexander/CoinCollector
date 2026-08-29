@@ -18,9 +18,9 @@ __lua__
 
 #include ui/ui_hearts.lua
 #include ui/ui_coin.lua
+#include ui/ui_score.lua
 
 function _init()
-	score = 0
 	game_over = false
 
 	ui_hearts:init()
@@ -53,7 +53,7 @@ function _update()
 	-- check for intersection
 	if bucket:collides_with(falling_coin.pos_x, falling_coin.pos_y) then
 		falling_coin:collected()
-		score += 1
+		ui_score.score += 1
 	end
 end
 
@@ -79,16 +79,12 @@ function _draw()
 	map(1)
 
 	falling_coin:draw()
-	ui_hearts:draw()
-	ui_coin:draw()
 	bucket:draw()
 
-	-- draw score
-	print(
-		""..score,
-		tile_to_pos_x(12) + 1,
-		tile_to_pos_y(15) + 2
-	)
+	ui_hearts:draw()
+	ui_coin:draw()
+	ui_score:draw()
+
 end
 
 __gfx__
