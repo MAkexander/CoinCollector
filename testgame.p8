@@ -21,21 +21,20 @@ function _init()
 	score = 0
 	game_over = false
 
-	hearts = {nil, nil, heart}
-	heart_count = 3
+	-- -- debug
+	coin:debug("init")
+	ui_hearts:debug("before init")
+	stop()
 
-	-- debug
-	-- coin:debug("init")
-	-- heart:debug("init")
-	-- stop()
+	ui_hearts:init()
 
 	coin:reset()
 end
 
 function _update()
-	-- debug
-	-- coin:debug("update")
-	-- heart:debug("update")
+	-- -- debug
+	coin:debug("update")
+	ui_hearts:debug("update")
 
 	if game_over then return end
 
@@ -52,10 +51,11 @@ function _update()
 end
 
 function coin_missed()
-	if heart_count > 0 then
-		hearts[heart_count]:die()
-		heart_count -= 1
-	else 
+	if ui_hearts.living_hearts > 0 then
+		ui_hearts:take_damage()
+	end
+
+	if ui_hearts.living_hearts < 1 then 
 		game_over = true
 		return
 	end
