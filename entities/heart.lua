@@ -7,6 +7,12 @@ heart = {
     alive = true,
     sprite = sprites.ui_heart_alive,
 
+    new = function(self, attribute_table)
+        local child = attribute_table or {}
+        setmetatable(child, {__index=self})
+        return child
+    end,
+
     die = function(self)
         self.alive = false
         sfx(sounds.heart_died)

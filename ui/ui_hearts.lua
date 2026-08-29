@@ -4,24 +4,29 @@
 ui_hearts = {
     tile_pos_x = 13,
     tile_pos_y = 1,
-    hearts = {
-        heart{
-            tile_pos_x,
-            tile_pos_y
-        },
-        heart{
-            tile_pos_x + 1,
-            tile_pos_y
-        },
-        heart{
-            tile_pos_x + 2,
-            tile_pos_y
+    hearts = {},
+    living_hearts = 0,
+
+    init = function(self)
+        self.hearts = {
+            heart:new({
+                self.tile_pos_x,
+                self.tile_pos_y
+            }),
+            heart:new({
+                self.tile_pos_x + 1,
+                self.tile_pos_y
+            }),
+            heart:new({
+                self.tile_pos_x + 2,
+                self.tile_pos_y
+            })
         }
-    },
-    living_hearts = 3,
+        self.living_hearts = 3
+    end,
 
     draw = function(self)
-        for obj in all(hearts) do
+        for obj in all(self.hearts) do
             obj:draw()
         end
     end,
