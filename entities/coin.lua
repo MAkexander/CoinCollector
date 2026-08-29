@@ -49,7 +49,7 @@ coin = {
 
     collected = function(self)
         self:reset()
-        sfx(sounds.coin_collected)
+        sfx(sounds.coin_collected, 0)
     end,
 
     reset = function(self)

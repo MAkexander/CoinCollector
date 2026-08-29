@@ -16,7 +16,7 @@ heart = {
     die = function(self)
         self.alive = false
         self.sprite = sprites.ui_heart_dead
-        sfx(sounds.heart_died)
+        sfx(sounds.heart_died, 0)
     end,
 
     draw = function(self)
