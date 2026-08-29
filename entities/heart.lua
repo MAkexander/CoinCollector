@@ -15,17 +15,16 @@ heart = {
 
     die = function(self)
         self.alive = false
+        self.sprite = sprites.ui_heart_dead
         sfx(sounds.heart_died)
     end,
 
     draw = function(self)
-        if self.alive then
-            spr(
-                self.sprite,
-                tile_to_pos_x(self.tile_pos_x),
-                tile_to_pos_y(self.tile_pos_y)
-            )
-        end
+        spr(
+            self.sprite,
+            tile_to_pos_x(self.tile_pos_x),
+            tile_to_pos_y(self.tile_pos_y)
+        )
     end,
 
     debug = function(self, indentation_level, notes)
