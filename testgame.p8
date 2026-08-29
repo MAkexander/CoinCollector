@@ -22,17 +22,15 @@ function _init()
 	score = 0
 	game_over = false
 
+	ui_hearts:init()
+	coin:reset()
+
 	-- debug
 	-- log_num = 0
 	-- coin:debug("init")
-	-- -- ui_hearts needs self.hearts to be initialized
-	-- ui_hearts:init()
-	-- stop()
 	-- ui_hearts:debug("init")
 	-- stop()
 	-- /debug
-
-	coin:reset()
 end
 
 function _update()
