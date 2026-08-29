@@ -7,8 +7,8 @@ heart = {
     alive = true,
     sprite = sprites.ui_heart_alive,
 
-    new = function(self, attribute_table)
-        local child = attribute_table or {}
+    new = function(self, attributes_table)
+        local child = attributes_table or {}
         setmetatable(child, {__index=self})
         return child
     end,
