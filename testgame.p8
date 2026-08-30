@@ -57,7 +57,10 @@ function _update()
 end
 
 function _draw()
-	game_over_scene:draw()
+	if game_over_scene.active then
+		game_over_scene:draw()
+		return
+	end
 
 	cls()
 	map(0)

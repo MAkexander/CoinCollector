@@ -1,12 +1,12 @@
 -- game over scene
--- all tile positions are according to the map editor
+-- all tile positions are relative to the anchor
 -- by m_akexander
 
 game_over_scene = {
     anchor_tile_x = 16,
     anchor_tile_y = 16,
     active = false,
-    text_tile_x = 18,
+    text_tile_x = 3,
     text_tile_y = 3,
 
     play = function(self)
@@ -33,7 +33,5 @@ game_over_scene = {
             tile_to_pos_x(self.text_tile_x),
             tile_to_pos_y(self.text_tile_y + 1)
         )
-
-        while true do end -- "stop" program
     end
 }
