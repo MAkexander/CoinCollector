@@ -23,8 +23,6 @@ __lua__
 #include scenes/game_over.lua
 
 function _init()
-	game_over = false
-
 	ui_hearts:init()
 	ui_coin:init()
 	falling_coin = coin:new()
@@ -45,7 +43,7 @@ function _update()
 	-- log_num += 1
 	-- /debug
 
-	if game_over then return end
+	if game_over_scene.active then return end
 
 	bucket:update()
 
@@ -59,10 +57,7 @@ function _update()
 end
 
 function _draw()
-	if game_over then
-		game_over_scene:draw()
-		return
-	end
+	game_over_scene:draw()
 
 	cls()
 	map(0)
@@ -81,7 +76,7 @@ function coin_missed()
 	end
 
 	if ui_hearts.living_hearts < 1 then 
-		game_over = true
+		game_over_scene:play()
 		sfx(sounds.game_over, 0)
 	end
 end
