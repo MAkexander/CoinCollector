@@ -22,6 +22,7 @@ __lua__
 #include ui/ui_score.lua
 
 #include scenes/game_over.lua
+#include scenes/title_screen.lua
 
 function _init()
 	ui_hearts:init()
