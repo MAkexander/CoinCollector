@@ -3,8 +3,6 @@
 -- by m_akexander
 
 game_over = {
-    anchor_tile_x = 16,
-    anchor_tile_y = 16,
     active = false,
     text_tile_x = 6,
     text_tile_y = 6,

@@ -22,13 +22,11 @@ __lua__
 #include ui/ui_score.lua
 
 #include scenes/game_over.lua
+#include scenes/game.lua
 #include scenes/title_screen.lua
 
 function _init()
-	ui_hearts:init()
-	ui_coin:init()
-	falling_coin = coin:new()
-	falling_coin:reset()
+	-- title_screen active
 
 	-- debug
 	-- log_num = 0
@@ -47,42 +45,17 @@ function _update()
 
 	if game_over.active then return end
 
-	bucket:update()
+	game:update()
 
-	-- pre_reset_behavior = coin_missed
-	falling_coin:update(coin_missed)
-
-	if bucket:collides_with(falling_coin.pos_x, falling_coin.pos_y) then
-		falling_coin:collected()
-		ui_score.score += 1
-	end
+	title_screen:update()
 end
 
 function _draw()
-	if game_over.active then
-		game_over:draw()
-		return
-	end
+	game_over:draw()
 
-	cls()
-	map(scenes.game)
+	game:draw()
 
-	falling_coin:draw()
-	bucket:draw()
-
-	ui_hearts:draw()
-	ui_coin:draw()
-	ui_score:draw()
-end
-
-function coin_missed()
-	if ui_hearts.living_hearts > 0 then
-		ui_hearts:take_damage()
-	end
-
-	if ui_hearts.living_hearts < 1 then 
-		game_over:play()
-	end
+	title_screen:draw()
 end
 
 __gfx__

@@ -6,9 +6,13 @@ title_screen = {
     text_tile_x = 6,
     text_tile_y = 6,
 
-    stop = function(self)
-        self.active = false
-		-- title music playing
+    update = function(self)
+        if not self.active then return end
+
+        if btn(inputs.secondary) then
+            self.active = false
+            game:play()
+        end
     end,
 
     draw = function(self)
