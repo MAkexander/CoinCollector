@@ -3,7 +3,7 @@
 
 title_screen = {
     active = true,
-    text_tile_x = 4,
+    text_tile_x = 3,
     text_tile_y = 6,
 
     update = function(self)

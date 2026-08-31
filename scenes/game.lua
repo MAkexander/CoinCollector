@@ -7,6 +7,7 @@ function coin_missed()
 	end
 
 	if ui_hearts.living_hearts < 1 then 
+        game.active = false
 		game_over:play()
 	end
 end

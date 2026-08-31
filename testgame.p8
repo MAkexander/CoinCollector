@@ -26,8 +26,6 @@ __lua__
 #include scenes/title_screen.lua
 
 function _init()
-	-- title_screen active
-
 	-- debug
 	-- log_num = 0
 	-- falling_coin:debug("init")
