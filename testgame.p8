@@ -8,6 +8,7 @@ __lua__
 #include text_label/inputs.lua
 #include text_label/sprites.lua
 #include text_label/sounds.lua
+#include text_label/scenes.lua
 
 #include util/tile_to_pos.lua
 #include util/string_repeat.lua
@@ -63,7 +64,7 @@ function _draw()
 	end
 
 	cls()
-	map(0)
+	map(scenes.game)
 
 	falling_coin:draw()
 	bucket:draw()

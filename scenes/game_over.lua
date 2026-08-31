@@ -18,7 +18,7 @@ game_over = {
         if not self.active then return end
 
         cls()
-        map(16)
+        map(scenes.game_over)
 
         print(
             "game over!",
