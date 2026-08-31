@@ -3,7 +3,7 @@
 
 title_screen = {
     active = true,
-    text_tile_x = 6,
+    text_tile_x = 4,
     text_tile_y = 6,
 
     update = function(self)
@@ -22,14 +22,14 @@ title_screen = {
         map(scenes.title_screen)
 
         print(
-            "Title screen placeholder",
+            "title screen placeholder",
             tile_to_pos_x(self.text_tile_x),
             tile_to_pos_y(self.text_tile_y)
         )
 
         print(
-            "Press ❎/E to start",
-            tile_to_pos_x(13),
+            "press ❎ / e to start",
+            tile_to_pos_x(6),
             tile_to_pos_y(15)
         )
 
