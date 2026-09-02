@@ -4,6 +4,6 @@
 
 scenes = {
     game = 0,
-    game_over = 16,
-    title_screen = 32
+    game_over = 0,
+    title_screen = 0
 }

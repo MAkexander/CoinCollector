@@ -28,8 +28,8 @@ title_screen = {
         )
 
         print(
-            "press ❎ / e to start",
-            tile_to_pos_x(6),
+            "press ❎ to start",
+            tile_to_pos_x(8),
             tile_to_pos_y(13)
         )
 
