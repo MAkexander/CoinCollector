@@ -30,7 +30,7 @@ title_screen = {
         print(
             "press ❎ / e to start",
             tile_to_pos_x(6),
-            tile_to_pos_y(15)
+            tile_to_pos_y(13)
         )
 
     end
